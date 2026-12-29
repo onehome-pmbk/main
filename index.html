@@ -834,23 +834,23 @@
       <div class="w-full max-w-7xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] border border-blue-900/20 animate-in fade-in zoom-in-95 duration-200">
         
         <!-- Modal Top Bar (Blue Theme) -->
-        <div class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 text-white px-6 py-5 flex items-center justify-between border-b border-blue-800">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-blue-600/80 border border-blue-400/40 flex items-center justify-center text-white text-xl shadow-inner">
+        <div class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 text-white px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3 border-b border-blue-800">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-blue-600/80 border border-blue-400/40 flex items-center justify-center text-white text-xl shadow-inner shrink-0">
               <i class="fa-solid fa-users"></i>
             </div>
-            <div>
+            <div class="min-w-0">
               <div class="flex items-center gap-2">
                 <span class="text-xs px-2.5 py-0.5 rounded-full bg-blue-500/30 text-blue-200 border border-blue-400/30 font-medium">ข้อมูลกลาง</span>
-                <span class="text-xs text-blue-300">ฐานข้อมูล อพม. จ.บึงกาฬ</span>
+                <span class="text-xs text-blue-300 hidden sm:inline">ฐานข้อมูล อพม. จ.บึงกาฬ</span>
               </div>
-              <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+              <h2 class="text-base sm:text-2xl font-bold tracking-tight text-white leading-snug">
                 ฐานข้อมูลอาสาสมัครพัฒนาสังคม (อพม.)
               </h2>
             </div>
           </div>
           
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 shrink-0">
             <button id="btn-export-vol-csv" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-blue-800 hover:bg-blue-700 text-blue-100 border border-blue-600 transition-colors">
               <i class="fa-solid fa-file-csv"></i> ส่งออก CSV
             </button>
@@ -892,14 +892,16 @@
         </div>
 
         <!-- Filter Bar with Dropdowns Inside Popup -->
-        <div class="bg-blue-50/80 border-b border-blue-100 p-4 sm:p-5">
-          <div class="text-xs font-bold text-blue-950 mb-2 flex items-center justify-between">
+        <div class="bg-blue-50/80 border-b border-blue-100 p-3 sm:p-5">
+          <button type="button" onclick="toggleVolFilters()" class="w-full text-left text-xs font-bold text-blue-950 mb-2 flex items-center justify-between gap-2">
             <span class="flex items-center gap-1.5">
               <i class="fa-solid fa-sliders text-blue-700"></i> ตัวกรอง
+              <i id="vol-filter-chevron" class="fa-solid fa-chevron-down text-[10px] text-blue-600 sm:hidden transition-transform"></i>
             </span>
             <span class="text-slate-500 font-normal" id="vol-popup-count-text">พบ 3,091 รายการ</span>
-          </div>
+          </button>
 
+          <div id="vol-filter-body" class="hidden sm:block">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             
             <!-- Dropdown 1: ประเภทอาสาสมัคร -->
@@ -944,13 +946,14 @@
 
           </div>
 
-          <div class="mt-3 flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-blue-100">
-            <span class="text-[11px] text-blue-900">
+          <div class="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500 pt-2 border-t border-blue-100">
+            <span class="text-[11px] text-blue-900 leading-relaxed hidden sm:inline">
               <i class="fa-solid fa-sparkles text-blue-600"></i> Smart Address Parser: สกัดข้อมูลตำบลและอำเภอจากข้อความที่อยู่รวม เช่น <i>"ต.คำนาดี อ.เมืองบึงกาฬ จ.บึงกาฬ 38000"</i> ให้อัตโนมัติ
             </span>
-            <button id="btn-reset-vol-modal-filters" class="text-blue-700 hover:text-blue-900 font-semibold flex items-center gap-1">
+            <button id="btn-reset-vol-modal-filters" class="shrink-0 self-start sm:self-auto whitespace-nowrap text-blue-700 hover:text-blue-900 font-semibold flex items-center gap-1">
               <i class="fa-solid fa-rotate-left"></i> ล้างตัวกรองในหน้านี้
             </button>
+          </div>
           </div>
         </div>
 
@@ -1016,26 +1019,26 @@
       <div class="w-full max-w-7xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] border border-pink-900/20 animate-in fade-in zoom-in-95 duration-200">
         
         <!-- Modal Top Bar (Pink Theme) -->
-        <div class="bg-gradient-to-r from-pink-950 via-rose-900 to-pink-900 text-white px-6 py-5 flex items-center justify-between border-b border-pink-800">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-pink-600 to-rose-500 border border-pink-400/40 flex items-center justify-center text-white text-xl shadow-inner">
+        <div class="bg-gradient-to-r from-pink-950 via-rose-900 to-pink-900 text-white px-4 sm:px-6 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-3 border-b border-pink-800">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-pink-600 to-rose-500 border border-pink-400/40 flex items-center justify-center text-white text-xl shadow-inner shrink-0">
               <i class="fa-solid fa-mobile-screen-button"></i>
             </div>
-            <div>
+            <div class="min-w-0">
               <div class="flex items-center gap-2">
                 <span class="text-xs px-2.5 py-0.5 rounded-full bg-pink-500/30 text-pink-200 border border-pink-400/30 font-medium">พม.smart</span>
-                <span class="text-xs text-pink-300">ฐานข้อมูลบัญชีผู้ใช้และสารสนเทศ พม.smart</span>
+                <span class="text-xs text-pink-300 hidden sm:inline">ฐานข้อมูลบัญชีผู้ใช้และสารสนเทศ พม.smart</span>
               </div>
-              <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+              <h2 class="text-base sm:text-2xl font-bold tracking-tight text-white leading-snug truncate">
                 ฐานข้อมูลบัญชี พม.smart
               </h2>
             </div>
           </div>
           
-          <div class="flex items-center gap-2">
-            <a href="https://vsmart-mso.m-society.go.th/pwa_main" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-white border border-pink-300/40 shadow-md transition-all hover:scale-105">
+          <div class="flex items-center gap-2 shrink-0">
+            <a href="https://vsmart-mso.m-society.go.th/pwa_main" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-white border border-pink-300/40 shadow-md transition-all hover:scale-105 whitespace-nowrap">
               <i class="fa-solid fa-right-to-bracket"></i>
-              <span>เข้าสู่ระบบ พม.smart</span>
+              <span class="sm:hidden">เข้าสู่ระบบ</span><span class="hidden sm:inline">เข้าสู่ระบบ พม.smart</span>
               <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
             </a>
             <button id="btn-export-smart-csv" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-pink-950/70 hover:bg-pink-800 text-pink-100 border border-pink-700 transition-colors">
@@ -1048,8 +1051,8 @@
         </div>
 
         <!-- Filter Bar inside Smart Modal -->
-        <div class="bg-pink-50/70 border-b border-pink-100 px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-          <div class="flex items-center gap-2 text-slate-700">
+        <div class="bg-pink-50/70 border-b border-pink-100 px-4 sm:px-6 py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-y-2 gap-x-3 text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-700">
             <span class="font-semibold text-pink-950 flex items-center gap-1.5">
               <i class="fa-solid fa-filter text-pink-700"></i> ผลการค้นหา:
             </span>
@@ -1059,14 +1062,14 @@
             <span class="text-slate-500 font-medium" id="smart-popup-count-text">พบ 271 รายการ</span>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex w-full sm:w-auto items-center gap-2 sm:gap-3">
             <label class="text-xs text-slate-600 font-medium hidden md:inline">ระดับการทำงาน:</label>
-            <select id="modal-smart-filter-level" class="text-xs px-3 py-1.5 rounded-xl border border-pink-200 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-500">
+            <select id="modal-smart-filter-level" class="flex-1 sm:flex-none min-w-0 text-xs px-3 py-1.5 rounded-xl border border-pink-200 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-500">
               <option value="">ทุกระดับการทำงาน</option>
             </select>
             <!-- Toggle password visibility -->
-            <button id="btn-toggle-all-passwords" class="text-xs px-3 py-1.5 rounded-xl border border-pink-200 bg-white text-pink-700 hover:bg-pink-100 font-medium flex items-center gap-1.5">
-              <i class="fa-regular fa-eye"></i> แสดงรหัสผ่าน / เบอร์โทร
+            <button id="btn-toggle-all-passwords" class="shrink-0 whitespace-nowrap text-xs px-3 py-1.5 rounded-xl border border-pink-200 bg-white text-pink-700 hover:bg-pink-100 font-medium flex items-center gap-1.5">
+              <i class="fa-regular fa-eye"></i> <span class="sm:hidden">แสดงรหัส</span><span class="hidden sm:inline">แสดงรหัสผ่าน / เบอร์โทร</span>
             </button>
           </div>
         </div>
@@ -1878,11 +1881,11 @@
 
   <!-- Custom In-page Toast Notification -->
     <!-- Scroll to Top Popup Button -->
-  <button type="button" id="btn-scroll-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="fixed bottom-6 right-6 z-50 transform translate-y-16 opacity-0 pointer-events-none transition-all duration-300 inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white/95 backdrop-blur-sm text-slate-800 font-bold text-xs shadow-2xl shadow-indigo-500/20 border border-slate-200/90 hover:bg-white hover:scale-105 active:scale-95 cursor-pointer ring-4 ring-pink-500/10" title="เลื่อนกลับขึ้นบนสุด">
-    <span class="w-6 h-6 rounded-lg bg-pink-50 text-pink-600 flex items-center justify-center text-xs shrink-0">
+  <button type="button" id="btn-scroll-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 transform translate-y-16 opacity-0 pointer-events-none transition-all duration-300 inline-flex items-center gap-0 sm:gap-2.5 p-2 sm:px-4 sm:py-2.5 rounded-full bg-white/95 backdrop-blur-sm text-slate-800 font-bold text-xs shadow-2xl shadow-indigo-500/20 border border-slate-200/90 hover:bg-white hover:scale-105 active:scale-95 cursor-pointer ring-4 ring-pink-500/10" title="เลื่อนกลับขึ้นบนสุด">
+    <span class="w-7 h-7 sm:w-6 sm:h-6 rounded-full sm:rounded-lg bg-pink-50 text-pink-600 flex items-center justify-center text-xs shrink-0">
       <i class="fa-solid fa-chevron-up"></i>
     </span>
-    <span class="tracking-wide">ขึ้นบนสุด</span>
+    <span class="tracking-wide hidden sm:inline">ขึ้นบนสุด</span>
   </button>
 
   <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl text-xs font-semibold text-white bg-slate-900 border border-slate-700">
@@ -3611,14 +3614,28 @@ function doPost(e) {
       }
     };
 
+    // ยุบ/กางกล่องตัวกรองในป๊อปอัป อพม. (บนมือถือยุบไว้ก่อน จะได้เห็นตารางทันที)
+    window.toggleVolFilters = function () {
+      if (window.matchMedia('(min-width: 640px)').matches) return; // จอใหญ่กางค้างไว้
+      const body = document.getElementById('vol-filter-body');
+      const chevron = document.getElementById('vol-filter-chevron');
+      if (!body) return;
+      body.classList.toggle('hidden');
+      if (chevron) chevron.classList.toggle('rotate-180');
+    };
+
         // จัดการแสดงปุ่มเลื่อน "ขึ้นบนสุด" เมื่อเลื่อนหน้าจอลงมา
     function initScrollTopButton() {
       const btnScrollTop = document.getElementById('btn-scroll-top');
       if (!btnScrollTop) return;
       
+      // หน้าต่างป๊อปอัป (modal) ทุกตัวในหน้านี้ใช้คลาส fixed inset-0 z-50 + hidden
+      const modals = Array.from(document.querySelectorAll('div.fixed.inset-0.z-50'));
+      const anyModalOpen = () => modals.some(m => !m.classList.contains('hidden') && m.style.display !== 'none');
+
       const checkScroll = () => {
         const scrolled = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
-        if (scrolled > 150) {
+        if (scrolled > 150 && !anyModalOpen()) {
           btnScrollTop.classList.remove('translate-y-16', 'opacity-0', 'pointer-events-none');
           btnScrollTop.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
         } else {
@@ -3629,6 +3646,13 @@ function doPost(e) {
 
       window.addEventListener('scroll', checkScroll, { passive: true });
       window.addEventListener('resize', checkScroll, { passive: true });
+
+      // เปิด/ปิดป๊อปอัปเมื่อไร ให้ซ่อน/คืนปุ่มทันที
+      if (window.MutationObserver && modals.length) {
+        const mo = new MutationObserver(checkScroll);
+        modals.forEach(m => mo.observe(m, { attributes: true, attributeFilter: ['class', 'style'] }));
+      }
+
       checkScroll();
     }
 
@@ -3927,7 +3951,7 @@ function doPost(e) {
         if (entered === String(adminPin).trim()) {
           showAllPasswords = true;
           volLoginPassVisible = true;
-          btnTogglePass.innerHTML = '<i class="fa-regular fa-eye-slash"></i> ซ่อนรหัสผ่าน / เบอร์โทร';
+          btnTogglePass.innerHTML = '<i class="fa-regular fa-eye-slash"></i> <span class="sm:hidden">ซ่อนรหัส</span><span class="hidden sm:inline">ซ่อนรหัสผ่าน / เบอร์โทร</span>';
           closePinModal();
           renderSmartTable();
           window.updateVolunteerLoginPassUI();
@@ -3943,7 +3967,7 @@ function doPost(e) {
         if (showAllPasswords) {
           showAllPasswords = false;
           volLoginPassVisible = false;
-          this.innerHTML = '<i class="fa-regular fa-eye"></i> แสดงรหัสผ่าน / เบอร์โทร';
+          this.innerHTML = '<i class="fa-regular fa-eye"></i> <span class="sm:hidden">แสดงรหัส</span><span class="hidden sm:inline">แสดงรหัสผ่าน / เบอร์โทร</span>';
           renderSmartTable();
           window.updateVolunteerLoginPassUI();
           showToast('ซ่อนรหัสผ่านและเบอร์โทรศัพท์เรียบร้อยแล้ว', 'info');
