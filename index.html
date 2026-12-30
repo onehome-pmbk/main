@@ -134,10 +134,29 @@
     html.dark-mode .text-blue-600 {
       color: #60a5fa !important;
     }
+    /* โทนชมพูในโหมดมืด: ใช้ชมพูสว่าง (pink-300) ให้อ่านง่ายบนพื้นเข้ม */
+    html.dark-mode .text-pink-900,
     html.dark-mode .text-pink-800,
     html.dark-mode .text-pink-700,
-    html.dark-mode .text-pink-600 {
-      color: #f472b6 !important;
+    html.dark-mode .text-pink-600,
+    html.dark-mode .text-pink-500 {
+      color: #f9a8d4 !important;
+    }
+    html.dark-mode .text-rose-900,
+    html.dark-mode .text-rose-800,
+    html.dark-mode .text-rose-700,
+    html.dark-mode .text-rose-600,
+    html.dark-mode .text-rose-500 {
+      color: #fda4af !important;
+    }
+    html.dark-mode .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+    /* ลิงก์/ปุ่มชมพูตอนชี้เมาส์ ให้สว่างขึ้นอีกขั้น */
+    html.dark-mode .hover\:text-pink-800:hover,
+    html.dark-mode .hover\:text-pink-700:hover,
+    html.dark-mode .hover\:text-pink-600:hover {
+      color: #fbcfe8 !important;
     }
     html.dark-mode .text-emerald-800,
     html.dark-mode .text-emerald-700 {
