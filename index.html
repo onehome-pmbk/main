@@ -191,6 +191,37 @@
     html.dark-mode #btn-scroll-top:hover {
       background-color: #334155 !important;
     }
+
+    /* การ์ดหนังสือราชการ: แถบแนวนอน ไอคอนซ้าย เนื้อหาชิดซ้าย ปุ่มชิดขวา */
+    .doc-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        "badge title title"
+        "badge meta meta"
+        "badge issuer issuer"
+        "badge file actions";
+      column-gap: 0.75rem;
+      row-gap: 0.35rem;
+      align-items: start;
+      text-align: left;
+      width: 100%;
+    }
+    .doc-row > .doc-badge { grid-area: badge; align-self: start; }
+    .doc-row > .doc-meta { grid-area: meta; }
+    .doc-row > .doc-title { grid-area: title; }
+    .doc-row > .doc-issuer { grid-area: issuer; }
+    .doc-row > .doc-file { grid-area: file; }
+    .doc-row > .doc-actions { grid-area: actions; justify-self: end; align-self: center; }
+    @media (min-width: 1024px) {
+      .doc-row {
+        grid-template-columns: 85px 150px minmax(0, 1fr) 180px 190px 110px;
+        grid-template-areas: "badge meta title issuer file actions";
+        column-gap: 1.25rem;
+        row-gap: 0;
+        align-items: center;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 selection:bg-pink-100 selection:text-pink-900">
@@ -3403,51 +3434,51 @@ function doPost(e) {
         const isWord = doc.fileType === "word" || (doc.fileName && (doc.fileName.toLowerCase().endsWith(".docx") || doc.fileName.toLowerCase().endsWith(".doc")));
 
         return `
-          <div class="group bg-white hover:bg-indigo-50/20 rounded-2xl border border-slate-200 hover:border-indigo-300 p-4 sm:p-5 transition-all duration-200 shadow-sm hover:shadow-md flex flex-col lg:grid" style="grid-template-columns: 85px 150px 1fr 180px 190px 110px; gap: 1.25rem; align-items: center; width: 100%;">
-            
-            <!-- Col 1: Type Badge (85px, centered) -->
-            <div class="flex items-center gap-2 mb-2 lg:mb-0 lg:justify-center">
+          <div class="doc-row group bg-white hover:bg-indigo-50/20 rounded-2xl border border-slate-200 hover:border-indigo-300 p-3 sm:p-4 lg:p-5 transition-all duration-200 shadow-sm hover:shadow-md">
+
+            <!-- Col 1: Type Badge -->
+            <div class="doc-badge flex items-center lg:justify-center">
               ${isPdf ? `
-                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold shadow-xs">
-                  <i class="fa-solid fa-file-pdf text-rose-600 text-sm"></i> PDF
+                <span class="inline-flex items-center justify-center gap-1 w-9 h-9 lg:w-auto lg:h-auto lg:px-2.5 lg:py-1 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold shadow-xs">
+                  <i class="fa-solid fa-file-pdf text-rose-600 text-base lg:text-sm"></i><span class="hidden lg:inline">PDF</span>
                 </span>
               ` : isWord ? `
-                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold shadow-xs">
-                  <i class="fa-solid fa-file-word text-blue-600 text-sm"></i> Word
+                <span class="inline-flex items-center justify-center gap-1 w-9 h-9 lg:w-auto lg:h-auto lg:px-2.5 lg:py-1 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold shadow-xs">
+                  <i class="fa-solid fa-file-word text-blue-600 text-base lg:text-sm"></i><span class="hidden lg:inline">Word</span>
                 </span>
               ` : `
-                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold">
-                  <i class="fa-solid fa-file-lines text-slate-500 text-sm"></i> เอกสาร
+                <span class="inline-flex items-center justify-center gap-1 w-9 h-9 lg:w-auto lg:h-auto lg:px-2.5 lg:py-1 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold">
+                  <i class="fa-solid fa-file-lines text-slate-500 text-base lg:text-sm"></i><span class="hidden lg:inline">เอกสาร</span>
                 </span>
               `}
             </div>
 
-            <!-- Col 2: Number & Date (150px) -->
-            <div class="mb-2 lg:mb-0">
+            <!-- Col 2: Number & Date -->
+            <div class="doc-meta flex items-center gap-x-3 gap-y-0.5 flex-wrap lg:block">
               <div class="text-xs font-bold text-slate-900 font-mono tracking-tight flex items-center gap-1">
                 <i class="fa-solid fa-hashtag text-[10px] text-slate-400"></i> ${escapeHtml(doc.docNumber || "-")}
               </div>
-              <div class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1">
+              <div class="text-[11px] text-slate-500 lg:mt-0.5 flex items-center gap-1">
                 <i class="fa-regular fa-calendar text-[10px] text-slate-400"></i> ${formatDocDate(doc.date)}
               </div>
             </div>
 
-            <!-- Col 3: Title & Summary (1fr - Fills all available width!) -->
-            <div class="mb-2 lg:mb-0 min-w-0">
+            <!-- Col 3: Title & Summary -->
+            <div class="doc-title min-w-0">
               <h3 class="text-sm font-bold text-slate-900 group-hover:text-indigo-700 transition-colors leading-snug">
                 ${escapeHtml(doc.title)}
               </h3>
               ${doc.summary ? `<p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">${escapeHtml(doc.summary)}</p>` : ""}
             </div>
 
-            <!-- Col 4: Issuer / Unit (180px) -->
-            <div class="text-xs text-slate-600 mb-2 lg:mb-0 flex items-center gap-1.5 min-w-0">
+            <!-- Col 4: Issuer / Unit -->
+            <div class="doc-issuer text-[11px] lg:text-xs text-slate-600 flex items-center gap-1.5 min-w-0">
               <i class="fa-solid fa-building-columns text-slate-400 text-xs shrink-0"></i>
               <span class="truncate">${escapeHtml(doc.issuer || "สนง.พมจ.บึงกาฬ")}</span>
             </div>
 
-            <!-- Col 5: Attached File & Download (190px, centered) -->
-            <div class="mb-3 lg:mb-0 flex items-center justify-start lg:justify-center gap-1.5">
+            <!-- Col 5: Attached File & Download -->
+            <div class="doc-file flex items-center justify-start lg:justify-center gap-1.5 min-w-0">
               ${doc.fileUrl ? `
                 <a href="${escapeHtml(doc.fileUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-semibold shadow-xs transition-all hover:scale-105 max-w-full" title="เปิดเอกสารใน Google Drive (${escapeHtml(doc.fileName || 'เปิดดูเอกสาร')})">
                   <i class="${isWord ? 'fa-solid fa-file-word text-blue-600' : 'fa-solid fa-file-pdf text-rose-600'} shrink-0 text-sm"></i>
@@ -3464,8 +3495,8 @@ function doPost(e) {
               `}
             </div>
 
-            <!-- Col 6: Actions (110px, right-aligned) -->
-            <div class="flex items-center justify-end gap-1.5 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+            <!-- Col 6: Actions (right-aligned) -->
+            <div class="doc-actions flex items-center justify-end gap-1 lg:gap-1.5">
               <button type="button" onclick="editOfficialDoc('${doc.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 shadow-xs transition-all hover:scale-105 cursor-pointer" title="แก้ไขข้อมูลหนังสือนี้">
                 <i class="fa-regular fa-pen-to-square text-amber-600"></i>
                 <span class="text-[11px]">แก้ไข</span>
